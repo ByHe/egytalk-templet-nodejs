@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Logga in &ndash; EGY Talk</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main>
+    <aside>
+      <img src="/images/mobile.png" alt="Mobiltelefon" width="240">
+    </aside>
+    <section>
+      <h2>Logga in på EGY Talk</h2>
+
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+
+      <form method="post" action="/login">
+        <label for="usr">Användarnamn</label>
+        <input id="usr" type="text" name="user" required>
+
+        <label for="pwd">Lösenord</label>
+        <input id="pwd" type="password" name="pwd" required>
+
+        <input type="submit" value="Logga in">
+      </form>
+
+      <p class="center">eller</p>
+
+      <form method="get" action="/">
+        <button type="submit">Skapa konto</button>
+      </form>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

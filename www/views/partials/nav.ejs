@@ -1,0 +1,17 @@
+<form action="/search" method="get">
+  <input type="text" name="searchUsr" placeholder="Sök vänner" size="30">
+  <button type="submit" class="search"><img src="/images/searchIcon.png" alt="Sök"></button>
+</form>
+
+<nav>
+  <ul>
+    <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>"><%= user.name %></a></li>
+    <li><a href="/flow" class="<%= currentPath === '/flow' ? 'active' : '' %>">Flöde</a></li>
+    <li><a href="/friends" class="<%= currentPath === '/friends' ? 'active' : '' %>">Vänner</a></li>
+    <li><a href="/preferences" class="<%= currentPath === '/preferences' ? 'active' : '' %>">Inställningar</a></li>
+  </ul>
+</nav>
+
+<form action="/logout" method="post">
+  <button type="submit" class="sign"><img src="/images/logout.png" alt="Logga ut"></button>
+</form>

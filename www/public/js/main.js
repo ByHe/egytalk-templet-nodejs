@@ -1,2 +1,1 @@
-// Denna fil laddas av klienten i webbläsaren från /public/js/main.js
-console.log('Klient-skript laddat! Redigera www/public/js/main.js för att köra JavaScript i webbläsaren.');
+// Klientsides-JavaScript för EGY Talk (laddas vid behov via <script src="/js/main.js"></script>)

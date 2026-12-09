@@ -1,6 +1,9 @@
 {
   "watch": [
     "server.js",
+    "models",
+    "controllers",
+    "routes",
     "views",
     "public"
   ],

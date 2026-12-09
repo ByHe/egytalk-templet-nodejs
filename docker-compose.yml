@@ -25,11 +25,14 @@ services:
     container_name: mariadb
     # restart: always        # I produktion: databasen ska alltid starta automatiskt vid systemstart
     restart: "no"            # I utbildning: startar inte vid datorstart för att spara batteri/resurser
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_swedish_ci
     volumes:
       - ./db:/var/lib/mysql:z
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-12345}
-      MYSQL_DATABASE: ${DB_NAME:-webbserver_db}
+      MYSQL_DATABASE: ${DB_NAME:-egytalk}
+      MYSQL_USER: ${DB_USER:-egytalk}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-12345}
       TZ: Europe/Stockholm
     networks:
       - app-network

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>EGY Talk Flöde</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main>
+    <% if (user) { %>
+      <!-- Egen kod: Visa flödet med inlägg och kommentarer -->
+      <section>
+        <h2>Flöde</h2>
+        <p>Här visar du inlägg och kommentarer från databasen (se <code>routes/pageRoutes.js</code> och <code>views/flow.ejs</code>).</p>
+      </section>
+    <% } else { %>
+      <!-- Egen kod: Bestäm vad som ska hända för utloggade besökare (t.ex. requireAuth) -->
+      <section>
+        <h2>Inloggning krävs</h2>
+        <p>Du behöver <a href="/login">logga in</a> för att se flödet.</p>
+      </section>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

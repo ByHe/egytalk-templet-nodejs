@@ -1,8 +1,8 @@
-# Docker-miljö: Node.js, Express, EJS & MariaDB
+# EGY Talk – Projektmall (Node.js, Express, EJS & MariaDB)
 
-En enkel, ren och modern utvecklingsmiljö anpassad för kursen **Webbserverprogrammering 1**.
+Projektmall för slutprojektet **EGY Talk** i kursen **Webbserverprogrammering 1**.
 
-Denna miljö ersätter den tidigare LEMP-miljön (PHP/Nginx) och ger eleverna ren JavaScript hela vägen från backend till frontend med modern **ES Modules (`import`)**-syntax, samtidigt som den välbekanta strukturen med server, databas i projektmappen och phpMyAdmin behålls.
+Mallen bygger på kursens Docker-miljö (`Node.js`, `Express`, `EJS`, `MariaDB` och `phpMyAdmin`) och är uppbyggd enligt **MVC-arkitekturen** (*Model–View–Controller*) med modern **ES Modules (`import`/`export`)**-syntax. En del grundfiler, design, sidmallar och exempelfunktioner är färdiga, medan centrala delar markerade med `// Egen kod!` ska byggas vidare av dig.
 
 ---
 
@@ -16,120 +16,124 @@ Denna miljö ersätter den tidigare LEMP-miljön (PHP/Nginx) och ger eleverna re
 
 ---
 
-## 🚀 Snabbstart för elever
+## 🚀 Snabbstart
 
 1. **Starta miljön:**
    Öppna terminalen i projektmappen och kör:
    ```bash
    docker compose up -d
    ```
-   *(Första gången installeras nödvändiga npm-paket automatiskt i containern via `npm install`)*
+   *(Första gången installeras nödvändiga npm-paket automatiskt i containern via `npm install`, inklusive `express`, `ejs`, `express-session`, `mysql2` och `bcrypt`.)*
 
 2. **Besök webbplatsen:**
-   Öppna [http://localhost](http://localhost) i din webbläsare. Du möts av testsidan som visar att Node.js och Express körs.
+   Öppna [http://localhost](http://localhost) i din webbläsare. Du möts av startsidan för **EGY Talk**.
 
-3. **Hantera databasen med phpMyAdmin:**
+3. **Hantera databasen i phpMyAdmin:**
    Öppna [http://localhost:8080](http://localhost:8080) i din webbläsare.
-   * **Användarnamn:** `root`
+   * **Användarnamn:** `root` (eller `egytalk` för enbart databasen `egytalk`)
    * **Lösenord:** `12345`
    * **Server:** `mariadb`
 
-4. **Stoppa miljön när du är klar för dagen eller byter uppgift:**
+4. **Se serverloggar och felmeddelanden i realtid:**
+   ```bash
+   docker compose logs -f node-server
+   ```
+   *(Avsluta loggläsaren med `Ctrl+C`)*
+
+5. **Stoppa miljön när du är klar för dagen:**
    ```bash
    docker compose down
    ```
 
 ---
 
-## 📁 Mappstruktur
+## 📁 Mappstruktur (MVC)
 
 ```text
-├── docker-compose.yml   # Definierar containrarna (node-server, mariadb, pma)
-├── .env                 # Inställningar, portar och databaslösenord
-├── db/                  # Databasens filer sparas här (följer med projektet)
+├── docker-compose.yml              # Containrar (node-server, mariadb, pma) med UTF-8 (utf8mb4)
+├── .env                            # Portar, databasuppgifter och sessionsnyckel
+├── db/                             # MariaDB-databasens filer sparas lokalt här
 └── www/
-    ├── package.json     # Node-beroenden och "type": "module" för import-syntax
-    ├── nodemon.json     # Konfiguration för automatisk omstart vid sparande
-    ├── server.js        # Webbserverns huvudfil och rutter (ren och minimalistisk)
-    ├── public/          # Statiska filer (CSS, bilder, klient-JS)
-    │   ├── css/style.css
-    │   └── js/main.js
-    └── views/           # EJS-mallar (ersätter era gamla .php-sidor)
-        └── index.ejs
-```
-
-### Vad ska ligga var?
-* **`www/server.js`:** Här skriver du din backend-logik och skapar rutter (`app.get`, `app.post`) med modern `import`-syntax.
-* **`www/views/`:** Här sparar du dina `.ejs`-filer. De renderas på servern med `res.render('sidnamn')` och skickas som färdig HTML till användaren.
-* **`www/public/`:** Filer som webbläsaren kan hämta direkt, t.ex. stilmallar (`/css/style.css`), bilder (`/bilder/logo.png`) och skript (`/js/main.js`).
-* **`db/`:** MariaDB sparar all databasdata direkt i den här mappen. Om du zippar projektmappen följer hela databasen med!
-
----
-
-## ⚡ Automatisk omstart (Hot-reload)
-
-Servern körs med **Nodemon**. Så fort du sparar en fil (`server.js` eller i `views/`) startar servern om automatiskt. Du behöver bara uppdatera sidan i webbläsaren (`F5` eller `Ctrl+R` / `Cmd+R`).
-
-* **Se serverns loggar i realtid:**
-  ```bash
-  docker compose logs -f node-server
-  ```
-  *(Tryck `Ctrl+C` för att avsluta loggläsaren)*
-
----
-
-## 💡 Snabbguide: Från PHP till EJS
-
-EJS är valt för att syntaxen är mycket lik den klassiska PHP-syntaxen:
-
-| Funktion | PHP | EJS |
-| :--- | :--- | :--- |
-| **Skriv ut variabel** | `<?= $namn ?>` | `<%= namn %>` |
-| **Villkor** | `<?php if ($inloggad) { ?>` | `<% if (inloggad) { %>` |
-| **Loop** | `<?php foreach ($rader as $r): ?>` | `<% rader.forEach(r => { %>` |
-| **Avsluta block** | `<?php } ?>` | `<% } %>` |
-| **Inkludera header** | `<?php include 'header.php'; ?>` | `<%- include('partials/header') %>` |
-
----
-
-## 🗄️ Senare i kursen: Ansluta till MariaDB
-
-När ni når databasmomenten importerar du bara `mysql2/promise` i `server.js`:
-
-```javascript
-import mysql from 'mysql2/promise';
-
-const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'mariadb',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '12345',
-  database: process.env.DB_NAME || 'webbserver_db'
-});
-
-app.get('/besokare', async (req, res) => {
-  try {
-    const [rader] = await pool.query('SELECT * FROM besokare');
-    res.render('besokare', { besokare: rader });
-  } catch (err) {
-    res.status(500).send('Databasfel: ' + err.message);
-  }
-});
+    ├── package.json                # Node-beroenden ("type": "module")
+    ├── nodemon.json                # Automatisk omstart vid ändringar i kod och vyer
+    ├── server.js                   # Express-konfiguration, sessioner, middleware & rutter
+    ├── models/
+    │   ├── db.js                   # Anslutningspool till MariaDB (mysql2/promise, utf8mb4)
+    │   └── egytalkModel.js         # Databasfunktioner (4 färdiga exempel + 5 "// Egen kod!")
+    ├── controllers/
+    │   └── authController.js       # Inloggning, utloggning, registrering och requireAuth
+    ├── routes/
+    │   ├── pageRoutes.js           # Sidrutter (/, /flow, /login, /register, /logout m.fl.)
+    │   └── apiRoutes.js            # Förberedd REST API-mall under /api (Moment 6)
+    ├── views/
+    │   ├── partials/
+    │   │   ├── header.ejs          # Sidhuvud med logga och villkorlig meny
+    │   │   ├── nav.ejs             # Sökfält, navigering och utloggning (POST)
+    │   │   ├── footer.ejs          # Sidfot som visar inloggad användare
+    │   │   └── signUp.ejs          # Registreringsformulär & login-knapp på startsidan
+    │   ├── index.ejs               # Startsida (signUp om utloggad, eget innehåll om inloggad)
+    │   ├── flow.ejs                # Flödessida (/flow)
+    │   └── login.ejs               # Inloggningssida (/login)
+    └── public/                     # Statiska filer (enda mappen som är direkt publik)
+        ├── favicon.png
+        ├── css/
+        │   ├── style.css           # Färdig CSS för EGY Talk
+        │   ├── style.scss          # Sass-källfil
+        │   └── fonts/              # Typsnitt (SakerSans)
+        ├── images/                 # Bilder och ikoner till EGY Talk
+        └── js/main.js              # Klientsides-JavaScript (vid behov)
 ```
 
 ---
 
-## 🛠️ Felsökning & vanliga frågor
+## 🧩 Vad är färdigt – och vad ska du bygga själv?
 
-* **Logga in i databasen:**
-  Använd alltid `root` som användare, `12345` som lösenord och `mariadb` som server/värdnamn.
+### Färdigt i mallen
+* **Design och resurser:** CSS (`style.css`/`style.scss`), typsnitt, bilder och layout-partials (`header.ejs`, `nav.ejs`, `footer.ejs`, `signUp.ejs`).
+* **Server & sessioner:** `www/server.js` konfigurerar Express, EJS, `express-session` (med `httpOnly` och `sameSite: 'lax'`) samt gör `user` och `currentPath` tillgängliga i alla EJS-vyer via `res.locals`.
+* **Databasanslutning:** `www/models/db.js` ansluter med `mysql2/promise` och `charset: 'utf8mb4'` som användaren `egytalk`.
+* **Exempelfunktioner i modellen (`www/models/egytalkModel.js`):** `getAllPosts()`, `auth()`, `addPost()` och `findUsers()`.
+* **In- och utloggning (`www/controllers/authController.js`):** `loginUser()` (med `bcrypt.compare` och `req.session.regenerate()`), `logoutUser()` och skydds-middleware `requireAuth`.
+* **API-grund (`www/routes/apiRoutes.js`):** `POST /api/auth` och skyddad `GET /api/posts`.
 
-* **Port 80 eller 8080 är upptagen på min dator:**
-  Öppna filen `.env` och ändra:
-  ```env
-  PORT=3000
-  PMA_PORT=8081
-  ```
-  Då når du webbservern på `http://localhost:3000` och phpMyAdmin på `http://localhost:8081`.
+### Markerade med `// Egen kod!` (att slutföra)
+* **`www/models/egytalkModel.js`:** `getPostsByUid()`, `getCommentsByPid()`, `getUserFromUid()`, `addComment()` och `addUser()`.
+* **`www/controllers/authController.js`:** Slutför `registerUser()` så att nya konton sparas i databasen via `addUser()`.
+* **`www/routes/pageRoutes.js`:** Koppla ihop vyer och modellfunktioner för startsida (`/`), flöde (`/flow`), vänner (`/friends`), sökning (`/search`), inställningar (`/preferences`), samt formulär för att publicera inlägg (`POST /post`) och kommentarer (`POST /comment`).
+* **`www/views/`:** Färdigställ `index.ejs` och `flow.ejs` samt skapa de ytterligare EJS-vyer och partials (t.ex. kommentarsformulär, sökresultat, inställningar) som din webbplats behöver.
 
-* **Återanvändning av containrar:**
-  Eftersom containrarna har fasta namn (`node-server`, `mariadb`, `pma`) skapas inga onödiga containrar på datorn. När du byter till en annan uppgift kör du bara `docker compose down` i den gamla och `docker compose up -d` i den nya.
+---
+
+## 🗄️ Databasen `egytalk`
+
+När du startar miljön första gången med tom `db/`-mapp skapar MariaDB automatiskt databasen **`egytalk`** (med `utf8mb4_swedish_ci`) och databasanvändaren **`egytalk`** (lösenord `12345`).
+
+Skapa tabellerna **`user`**, **`post`** och **`comment`** (med referensintegritet / Foreign Keys) i phpMyAdmin enligt Moment 5, eller importera din egen databas från Moment 5/6:
+
+* **`user`**: `uid` (`CHAR(36)`, `PRIMARY`), `firstname` (`VARCHAR(40)`), `surname` (`VARCHAR(40)`), `username` (`VARCHAR(30)`, `UNIQUE`), `password` (`VARCHAR(80)`).
+* **`post`**: `pid` (`INT UNSIGNED`, `PRIMARY`, `AUTO_INCREMENT`), `uid` (`CHAR(36)`, `FK → user.uid`), `post_txt` (`TEXT`), `date` (`DATETIME`).
+* **`comment`**: `cid` (`INT UNSIGNED`, `PRIMARY`, `AUTO_INCREMENT`), `pid` (`INT UNSIGNED`, `FK → post.pid`), `uid` (`CHAR(36)`, `FK → user.uid`), `comment_txt` (`TEXT`), `date` (`DATETIME`).
+
+> **Tips – skapa ett hashat testlösenord med `bcrypt`:**
+> Om du lägger in en testanvändare manuellt i phpMyAdmin (med `UUID()` för `uid`), generera lösenordshashen i terminalen med:
+> ```bash
+> docker compose exec node-server node -e "import('bcrypt').then(async ({default: b}) => console.log(await b.hash('12345', 10)))"
+> ```
+
+---
+
+## ✅ Checklista mot projektkraven
+
+* **Kodstandard & dokumentation:** Använd tydliga variabel- och funktionsnamn, konsekventa indrag, JSDoc-kommentarer och dela upp koden i logiska moduler (MVC).
+* **Säkerhet:** Använd alltid prepared statements (`?`) i SQL, `<%= ... %>` i EJS (XSS-skydd), `bcrypt` för lösenord och `req.session.regenerate()` vid inloggning.
+* **Teckenkodning:** Håll konsekvent UTF-8 (`<meta charset="UTF-8">` i alla `.ejs`-filer och `utf8mb4` i MariaDB/`db.js`) så att `å, ä, ö` fungerar felfritt.
+* **Sessioner:** Använd `express-session` för inloggning och behörighetskontroll på skyddade sidor.
+
+---
+
+## 🛠️ Felsökning
+
+* **Port 80 eller 8080 är upptagen:**
+  Ändra `PORT` och/eller `PMA_PORT` i filen `.env` (t.ex. `PORT=3000`, `PMA_PORT=8081`) och kör `docker compose up -d` igen.
+* **Servern startar om automatiskt:**
+  Nodemon övervakar `server.js`, `models/`, `controllers/`, `routes/`, `views/` och `public/`. Spara bara din fil och uppdatera webbläsaren.
