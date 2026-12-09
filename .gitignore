@@ -1,0 +1,13 @@
+# Beroenden
+node_modules/
+www/node_modules/
+
+# Databasfiler (lagras lokalt i db/ men checkas inte in på Git)
+db/*
+!db/.gitkeep
+
+# Systemfiler och loggar
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
