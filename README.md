@@ -4,6 +4,9 @@ Projektmall för slutprojektet **EGY Talk** i kursen **Webbserverprogrammering 1
 
 Mallen bygger på kursens Docker-miljö (`Node.js`, `Express`, `EJS`, `MariaDB` och `phpMyAdmin`) och är uppbyggd enligt **MVC-arkitekturen** (*Model–View–Controller*) med modern **ES Modules (`import`/`export`)**-syntax. En del grundfiler, design, sidmallar och exempelfunktioner är färdiga, medan centrala delar markerade med `// Egen kod!` ska byggas vidare av dig.
 
+> **Viktigt – databasen `egytalk`:**
+> Projektet använder databasen **`egytalk`** som skapades i **Moment 5** (`user`, `post` och `comment`). Importera din `.sql`-export från Moment 5/6 i phpMyAdmin direkt efter att du har startat miljön (se steg 2 i snabbstarten nedan).
+
 ---
 
 ## 📦 Vad ingår i miljön?
@@ -25,14 +28,14 @@ Mallen bygger på kursens Docker-miljö (`Node.js`, `Express`, `EJS`, `MariaDB` 
    ```
    *(Första gången installeras nödvändiga npm-paket automatiskt i containern via `npm install`, inklusive `express`, `ejs`, `express-session`, `mysql2` och `bcrypt`.)*
 
-2. **Besök webbplatsen:**
-   Öppna [http://localhost](http://localhost) i din webbläsare. Du möts av startsidan för **EGY Talk**.
+2. **Importera databasen `egytalk` (från Moment 5) i phpMyAdmin:**
+   Första gången miljön startas skapas automatiskt en tom databas **`egytalk`** (`utf8mb4_swedish_ci`) och databasanvändaren **`egytalk`** (`12345`).
+   * Exportera din `egytalk`-databas som en `.sql`-fil från ditt projekt i **Moment 5** (eller **Moment 6**).
+   * Öppna phpMyAdmin på [http://localhost:8080](http://localhost:8080) (**Användarnamn:** `root`, **Lösenord:** `12345`, **Server:** `mariadb`).
+   * Välj databasen **`egytalk`** i vänstermenyn, klicka på fliken **Importera** och läs in din `.sql`-fil *(eller skapa tabellerna enligt avsnittet **Databasen `egytalk`** längre ned)*.
 
-3. **Hantera databasen i phpMyAdmin:**
-   Öppna [http://localhost:8080](http://localhost:8080) i din webbläsare.
-   * **Användarnamn:** `root` (eller `egytalk` för enbart databasen `egytalk`)
-   * **Lösenord:** `12345`
-   * **Server:** `mariadb`
+3. **Besök webbplatsen:**
+   Öppna [http://localhost](http://localhost) i din webbläsare. Du möts av startsidan för **EGY Talk** och kan direkt testa att logga in med en användare från din importerade databas.
 
 4. **Se serverloggar och felmeddelanden i realtid:**
    ```bash
