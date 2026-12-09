@@ -106,9 +106,13 @@ Mallen bygger på kursens Docker-miljö (`Node.js`, `Express`, `EJS`, `MariaDB` 
 
 ## 🗄️ Databasen `egytalk`
 
-När du startar miljön första gången med tom `db/`-mapp skapar MariaDB automatiskt databasen **`egytalk`** (med `utf8mb4_swedish_ci`) och databasanvändaren **`egytalk`** (lösenord `12345`).
+Databasen **`egytalk`** skapades i **Moment 5** och kan enkelt **importeras** till detta projekt:
 
-Skapa tabellerna **`user`**, **`post`** och **`comment`** (med referensintegritet / Foreign Keys) i phpMyAdmin enligt Moment 5, eller importera din egen databas från Moment 5/6:
+1. Exportera din `egytalk`-databas som en `.sql`-fil i phpMyAdmin från ditt projekt i Moment 5 eller Moment 6.
+2. Starta denna projektmiljö med `docker compose up -d` (första gången skapar MariaDB automatiskt en tom databas **`egytalk`** med `utf8mb4_swedish_ci` och databasanvändaren **`egytalk`** med lösenord `12345`).
+3. Öppna phpMyAdmin ([http://localhost:8080](http://localhost:8080)), välj databasen **`egytalk`** i vänstermenyn och gå till fliken **Importera** för att läsa in din `.sql`-fil.
+
+Om du i stället skapar tabellerna från grunden i phpMyAdmin behöver **`egytalk`** följande tabeller (med referensintegritet / Foreign Keys enligt Moment 5):
 
 * **`user`**: `uid` (`CHAR(36)`, `PRIMARY`), `firstname` (`VARCHAR(40)`), `surname` (`VARCHAR(40)`), `username` (`VARCHAR(30)`, `UNIQUE`), `password` (`VARCHAR(80)`).
 * **`post`**: `pid` (`INT UNSIGNED`, `PRIMARY`, `AUTO_INCREMENT`), `uid` (`CHAR(36)`, `FK → user.uid`), `post_txt` (`TEXT`), `date` (`DATETIME`).
